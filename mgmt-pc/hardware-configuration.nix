@@ -10,25 +10,17 @@
 
   boot.initrd.availableKernelModules = [ "xhci_pci" "nvme" "usb_storage" "sd_mod" "rtsx_pci_sdmmc" ];
   boot.initrd.kernelModules = [ ];
-  boot.kernelModules = [ ];
+  boot.kernelModules = [ "kvm-intel" ];
   boot.extraModulePackages = [ ];
 
   fileSystems."/" =
-    { device = "/dev/mapper/luks-0956c5a9-0602-40f1-899f-f895ca65e278";
-      fsType = "ext4";
+    { device = "/dev/mapper/root_crypt";
+      fsType = "btrfs";
     };
 
-  boot.initrd.luks.devices."luks-0956c5a9-0602-40f1-899f-f895ca65e278".device = "/dev/disk/by-uuid/0956c5a9-0602-40f1-899f-f895ca65e278";
+  boot.initrd.luks.devices."root_crypt".device = "/dev/disk/by-uuid/11fbef5f-e246-4938-9b7c-787b3a5a4d94";
 
-  fileSystems."/boot" =
-    { device = "/dev/disk/by-uuid/BFF4-9496";
-      fsType = "vfat";
-      options = [ "fmask=0077" "dmask=0077" ];
-    };
-
-  # swapDevices =
-  #  [ { device = "/dev/mapper/luks-d44188bf-962a-429c-a875-a0d314213c56"; }
-  #  ];
+  swapDevices = [ ];
 
   nixpkgs.hostPlatform = lib.mkDefault "x86_64-linux";
   hardware.cpu.intel.updateMicrocode = lib.mkDefault config.hardware.enableRedistributableFirmware;

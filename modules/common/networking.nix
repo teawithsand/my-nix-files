@@ -1,6 +1,5 @@
 { pkgs, lib, ... }:
 {
-  networking.hostName = "nixos";
   networking.nat = {
     enable = true;
     internalInterfaces = [ "ve-+" ];

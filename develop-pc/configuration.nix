@@ -16,8 +16,10 @@
     "/home".options = [ "compress=zstd" ];
     "/nix".options = [ "compress=zstd" "noatime" ];
   };
+  
+  networking.hostName = "nixos";
 
-  boot.initrd.luks.devices."luks-1c5795c5-5459-4fb6-81af-d897254a77b4" = {
+  boot.initrd.luks.devices."luks-de544881-2897-42b9-a196-82c0deede50a" = {
     allowDiscards = true;
     bypassWorkqueues = true;
   };
