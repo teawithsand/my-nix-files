@@ -13,5 +13,6 @@
 		./yubikey.nix
 		./vms.nix
 		./sway.nix
+		./usbguard.nix
 	];
 }
