@@ -18,7 +18,7 @@
       fsType = "btrfs";
     };
 
-  boot.initrd.luks.devices."root_crypt".device = "/dev/disk/by-uuid/11fbef5f-e246-4938-9b7c-787b3a5a4d94";
+  boot.initrd.luks.devices."root_crypt".device = "/dev/disk/by-uuid/af571351-c6b1-4943-aeb8-15f8d1007f5c";
 
   swapDevices = [ ];
 
