@@ -15,14 +15,18 @@
     BindReadOnlyPaths = lib.mkAfter [ "-/home/jan/Documents/certs" ];
   };
 
+  services.resolved.llmnr = "false";
+  services.avahi.enable = false;
+  services.resolved.settings.Resolve.MulticastDNS = false;
+
   networking.networkmanager = {
     enable = true;
     wifi.scanRandMacAddress = true;
     settings = {
       connection."wifi.mac-address-randomization" = "1";
-      connection."ipv4.ignore-auto-dns" = "yes";
-      connection."ipv6.ignore-auto-dns" = "yes";
-      device."wifi.scan-rand-mac-address" = "yes";
+      connection."ipv4.ignore-auto-dns" = true;
+      connection."ipv6.ignore-auto-dns" = true;
+      device."wifi.scan-rand-mac-address" = true;
     };
     plugins = with pkgs; [ networkmanager-openvpn ];
   };
