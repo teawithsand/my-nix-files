@@ -3,7 +3,6 @@
   imports =
     [
       ../modules/common
-      ../modules/hardware/displaylink.nix
       
       ./machine.nix
       ./packages.nix
