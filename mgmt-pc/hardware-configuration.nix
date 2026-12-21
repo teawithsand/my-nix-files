@@ -18,6 +18,18 @@
       fsType = "btrfs";
     };
 
+  fileSystems."/nix" =
+    { device = "/dev/mapper/root_crypt";
+      fsType = "btrfs";
+      options = [ "subvol=nix" ];
+    };
+
+  fileSystems."/home" =
+    { device = "/dev/mapper/root_crypt";
+      fsType = "btrfs";
+      options = [ "subvol=home" ];
+    };
+
   boot.initrd.luks.devices."root_crypt".device = "/dev/disk/by-uuid/af571351-c6b1-4943-aeb8-15f8d1007f5c";
 
   swapDevices = [ ];

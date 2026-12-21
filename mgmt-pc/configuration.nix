@@ -9,5 +9,12 @@
       ./hardware-configuration.nix
     ];
 
-    networking.hostName = "xinos";
+  networking.hostName = "xinos";
+
+  # Compress for btrfs
+  fileSystems = {
+    "/".options = [ "compress=zstd" ];
+    "/home".options = [ "compress=zstd" ];
+    "/nix".options = [ "compress=zstd" "noatime" ];
+  };
 }
